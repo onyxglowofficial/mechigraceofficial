@@ -105,7 +105,7 @@ const STATIC_DEFAULT_CONTENT: SiteContent = {
   instagramUrl: '',
   facebookUrl: '',
   assets: {
-    logoUrl: '/assets/aistudio/Mechi_Grace__Himalayan_Elegance_287a331b.png',
+    logoUrl: '/assets/aistudio/ChatGPT_Image_Dec_1__2026__10_50_12_PM_866364f4.png',
     heroCoverUrl: '/assets/aistudio/Mechi_Grace__Himalayan_Elegance_287a331b.png',
     brandIntroUrl: '/src/assets/images/brand_intro_editorial_1795538164962.jpg',
     regionHimalayanUrl: '/src/assets/images/region_himalayan_1795538165119.jpg',

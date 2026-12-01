@@ -20,9 +20,7 @@ export function BrandMark({ logoUrl, variant = 'dark', className = '' }: BrandMa
         alt="MECHI GRACE"
         referrerPolicy="no-referrer"
         onError={() => setImgError(true)}
-        className={`h-11 md:h-12 w-auto object-contain select-none rounded-sm border ${
-          variant === 'dark' ? 'border-[#B69A5A]/30' : 'border-[#080808]/20'
-        } ${className}`}
+        className={`h-12 md:h-14 w-auto object-contain select-none ${className}`}
       />
     );
   }

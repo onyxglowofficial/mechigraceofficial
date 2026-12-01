@@ -267,7 +267,7 @@ function createDefaultState(): DatabaseState {
       instagramUrl: '',
       facebookUrl: '',
       assets: {
-        logoUrl: '/assets/aistudio/Mechi_Grace__Himalayan_Elegance_287a331b.png',
+        logoUrl: '/assets/aistudio/ChatGPT_Image_Dec_1__2026__10_50_12_PM_866364f4.png',
         heroCoverUrl: '/assets/aistudio/Mechi_Grace__Himalayan_Elegance_287a331b.png',
         brandIntroUrl: '/src/assets/images/brand_intro_editorial_1795538164962.jpg',
         regionHimalayanUrl: '/src/assets/images/region_himalayan_1795538165119.jpg',
@@ -310,7 +310,8 @@ export function loadDatabase(): DatabaseState {
     let migrated = false;
     if (
       !loadedAssets.logoUrl ||
-      loadedAssets.logoUrl === '/assets/aistudio/WhatsApp_Image_2026-11-24_at_10.31.25_PM_22f58e84.jpeg'
+      loadedAssets.logoUrl === '/assets/aistudio/WhatsApp_Image_2026-11-24_at_10.31.25_PM_22f58e84.jpeg' ||
+      loadedAssets.logoUrl === '/assets/aistudio/Mechi_Grace__Himalayan_Elegance_287a331b.png'
     ) {
       loadedAssets.logoUrl = defaults.siteContent.assets.logoUrl;
       migrated = true;

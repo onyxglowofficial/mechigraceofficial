@@ -75,8 +75,12 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
   }
 }
 
+const MECHI_GRACE_LOGO_IMAGE = '/assets/aistudio/ChatGPT_Image_Dec_1__2026__10_50_12_PM_866364f4.png';
 const MECHI_GRACE_BANNER_IMAGE = '/assets/aistudio/Mechi_Grace__Himalayan_Elegance_287a331b.png';
-const LEGACY_LOGO_URL = '/assets/aistudio/WhatsApp_Image_2026-11-24_at_10.31.25_PM_22f58e84.jpeg';
+const LEGACY_LOGO_URLS = new Set([
+  '/assets/aistudio/WhatsApp_Image_2026-11-24_at_10.31.25_PM_22f58e84.jpeg',
+  MECHI_GRACE_BANNER_IMAGE,
+]);
 const LEGACY_HERO_URLS = new Set([
   '/assets/aistudio/ChatGPT_Image_Nov_24__2026__10_22_54_PM_067f61a5.png',
   '/src/assets/images/hero_onyx_campaign_1795538164225.jpg',
@@ -98,8 +102,8 @@ function resolveAssetUrl(url: string): string {
 
 function normalizeContentAssets(content: SiteContent): SiteContent {
   const nextLogo =
-    !content.assets.logoUrl || content.assets.logoUrl === LEGACY_LOGO_URL
-      ? MECHI_GRACE_BANNER_IMAGE
+    !content.assets.logoUrl || LEGACY_LOGO_URLS.has(content.assets.logoUrl)
+      ? MECHI_GRACE_LOGO_IMAGE
       : content.assets.logoUrl;
   const nextHero =
     !content.assets.heroCoverUrl || LEGACY_HERO_URLS.has(content.assets.heroCoverUrl)
@@ -157,7 +161,7 @@ const FALLBACK_CONTENT: SiteContent = normalizeContentAssets({
   instagramUrl: '',
   facebookUrl: '',
   assets: {
-    logoUrl: MECHI_GRACE_BANNER_IMAGE,
+    logoUrl: MECHI_GRACE_LOGO_IMAGE,
     heroCoverUrl: MECHI_GRACE_BANNER_IMAGE,
     brandIntroUrl: '/src/assets/images/brand_intro_editorial_1795538164962.jpg',
     regionHimalayanUrl: '/src/assets/images/region_himalayan_1795538165119.jpg',
