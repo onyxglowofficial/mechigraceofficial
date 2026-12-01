@@ -292,7 +292,7 @@ export async function downloadBookingsCsv(): Promise<void> {
   const objectUrl = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = objectUrl;
-  anchor.download = 'onyx-glow-launch-bookings.csv';
+  anchor.download = 'mechi-grace-launch-bookings.csv';
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
@@ -325,7 +325,7 @@ export async function downloadOrdersCsv(): Promise<void> {
   const objectUrl = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = objectUrl;
-  anchor.download = 'onyx-glow-orders.csv';
+  anchor.download = 'mechi-grace-orders.csv';
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();

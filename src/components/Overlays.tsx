@@ -31,7 +31,7 @@ export function SearchDrawer({ open, products, onClose, onNavigate }: SearchDraw
     { label: 'The Beauty of Nepal', route: '/', sectionId: 'heritage' },
     { label: 'Launch Event RSVP', route: '/', sectionId: 'launch-event' },
     { label: 'Leadership & Partnership', route: '/', sectionId: 'partnership' },
-    { label: 'Contact ONYX GLOW', route: '/', sectionId: 'contact' },
+    { label: 'Contact MECHI GRACE', route: '/', sectionId: 'contact' },
   ];
 
   const matchedProducts = products.filter(
@@ -49,7 +49,7 @@ export function SearchDrawer({ open, products, onClose, onNavigate }: SearchDraw
       className="fixed inset-0 z-50 bg-[#080808]/85 backdrop-blur-sm flex justify-end"
       role="dialog"
       aria-modal="true"
-      aria-label="Search ONYX GLOW"
+      aria-label="Search MECHI GRACE"
     >
       <div className="w-full max-w-md bg-[#0D0D0D] border-l border-[#B69A5A]/30 h-full p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
         <div className="space-y-6">
@@ -177,7 +177,7 @@ export function BagDrawer({
     setError('');
     setConfirmedOrder(null);
     if (!currentUser) {
-      onRequireAuth('Please sign in or create an ONYX GLOW account before buying a product.');
+      onRequireAuth('Please sign in or create a MECHI GRACE account before buying a product.');
       return;
     }
     setCustomerName(currentUser.fullName);
@@ -191,7 +191,7 @@ export function BagDrawer({
     setError('');
 
     if (!currentUser) {
-      onRequireAuth('Please sign in or create an ONYX GLOW account before buying a product.');
+      onRequireAuth('Please sign in or create a MECHI GRACE account before buying a product.');
       return;
     }
     if (customerName.trim().length < 2) {

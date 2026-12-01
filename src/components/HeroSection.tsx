@@ -23,8 +23,8 @@ export function HeroSection({
         <div className="max-w-[1600px] mx-auto relative">
           <EditorialImage
             src={coverUrl}
-            alt="ONYX GLOW Campaign — Contemporary Nepali Luxury Women's Fashion"
-            fallbackTitle="ONYX GLOW CAMPAIGN"
+            alt="MECHI GRACE Campaign — Contemporary Nepali Luxury Women's Fashion"
+            fallbackTitle="MECHI GRACE CAMPAIGN"
             className="w-full h-auto max-h-[82vh] object-contain md:object-cover object-center mx-auto block"
           />
           <div
@@ -39,7 +39,7 @@ export function HeroSection({
         <div className="max-w-[1320px] mx-auto px-6 sm:px-10 py-10 md:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-3 text-[11px] tracking-[0.3em] uppercase text-[#B69A5A]">
-              <span>ONYX GLOW</span>
+              <span>MECHI GRACE</span>
               <span aria-hidden="true">·</span>
               <span>{subtitle || 'THE ART OF NEPALI HERITAGE'}</span>
               <span aria-hidden="true">·</span>

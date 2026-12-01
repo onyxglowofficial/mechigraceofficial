@@ -307,10 +307,10 @@ async function startServer() {
 
     const emailDispatch = await dispatchEmail({
       to: email,
-      subject: 'Verify your ONYX GLOW account',
+      subject: 'Verify your MECHI GRACE account',
       type: 'verification',
       html: `<div style="background:#080808;color:#F5F0E8;padding:32px;font-family:Georgia,serif;">
-        <h2 style="color:#B69A5A;">ONYX GLOW</h2>
+        <h2 style="color:#B69A5A;">MECHI GRACE</h2>
         <p>Welcome, ${fullName}. Your verification code is: <strong>${verificationToken}</strong></p>
       </div>`,
     });
@@ -349,7 +349,7 @@ async function startServer() {
       return;
     }
     if (user.status === 'suspended') {
-      res.status(403).json({ error: 'This account is currently suspended. Please contact ONYX GLOW.' });
+      res.status(403).json({ error: 'This account is currently suspended. Please contact MECHI GRACE.' });
       return;
     }
 
@@ -447,10 +447,10 @@ async function startServer() {
 
       const emailDispatch = await dispatchEmail({
         to: user.email,
-        subject: 'ONYX GLOW Password Reset Request',
+        subject: 'MECHI GRACE Password Reset Request',
         type: 'password_reset',
         html: `<div style="background:#080808;color:#F5F0E8;padding:32px;font-family:Georgia,serif;">
-          <h2 style="color:#B69A5A;">ONYX GLOW</h2>
+          <h2 style="color:#B69A5A;">MECHI GRACE</h2>
           <p>Use this reset token within 30 minutes: <strong>${resetToken}</strong></p>
         </div>`,
       });
@@ -538,7 +538,7 @@ async function startServer() {
 
     const db = loadDatabase();
     if (!db.eventConfig.bookingEnabled) {
-      res.status(400).json({ error: 'Launch event registration is currently paused by ONYX GLOW.' });
+      res.status(400).json({ error: 'Launch event registration is currently paused by MECHI GRACE.' });
       return;
     }
 
@@ -614,7 +614,7 @@ async function startServer() {
 
     const guestEmail = await dispatchEmail({
       to: email,
-      subject: `ONYX GLOW Launch Event — Booking Reference ${referenceNumber}`,
+      subject: `MECHI GRACE Launch Event — Booking Reference ${referenceNumber}`,
       type: 'booking_confirmation',
       html: buildBookingConfirmationHtml(booking, db.eventConfig.title),
     });
@@ -756,7 +756,7 @@ async function startServer() {
       subject: `New Customer Order: ${orderReference} (${customerName})`,
       type: 'admin_notification',
       html: `<div style="background:#080808;color:#F5F0E8;padding:24px;font-family:Georgia,serif;">
-        <h2 style="color:#B69A5A;">ONYX GLOW · New Order ${orderReference}</h2>
+        <h2 style="color:#B69A5A;">MECHI GRACE · New Order ${orderReference}</h2>
         <p><strong>Customer:</strong> ${customerName} (${customerEmail}, ${customerPhone})</p>
         <p><strong>Address:</strong> ${shippingAddress}</p>
         <ul>${itemLines}</ul>
@@ -837,7 +837,7 @@ async function startServer() {
 
     const authorizedEmail = getAuthorizedAdminEmail();
     if (email !== authorizedEmail) {
-      res.status(403).json({ error: 'Access denied. Authorized ONYX GLOW administrator only.' });
+      res.status(403).json({ error: 'Access denied. Authorized MECHI GRACE administrator only.' });
       return;
     }
 
@@ -961,7 +961,7 @@ async function startServer() {
 
     const guestEmail = await dispatchEmail({
       to: email,
-      subject: `ONYX GLOW Launch Event — Booking Reference ${referenceNumber}`,
+      subject: `MECHI GRACE Launch Event — Booking Reference ${referenceNumber}`,
       type: 'booking_confirmation',
       html: buildBookingConfirmationHtml(booking, db.eventConfig.title),
     });
@@ -1040,7 +1040,7 @@ async function startServer() {
     );
 
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', 'attachment; filename="onyx-glow-launch-bookings.csv"');
+    res.setHeader('Content-Disposition', 'attachment; filename="mechi-grace-launch-bookings.csv"');
     res.send([header, ...rows].join('\n'));
   });
 
@@ -1099,7 +1099,7 @@ async function startServer() {
     );
 
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', 'attachment; filename="onyx-glow-orders.csv"');
+    res.setHeader('Content-Disposition', 'attachment; filename="mechi-grace-orders.csv"');
     res.send([header, ...rows].join('\n'));
   });
 
@@ -1352,11 +1352,11 @@ async function startServer() {
 
   const port = Number(process.env.PORT) || 3000;
   app.listen(port, '0.0.0.0', () => {
-    console.log(`ONYX GLOW server listening on http://0.0.0.0:${port}`);
+    console.log(`MECHI GRACE server listening on http://0.0.0.0:${port}`);
   });
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start ONYX GLOW server:', err);
+  console.error('Failed to start MECHI GRACE server:', err);
   process.exit(1);
 });

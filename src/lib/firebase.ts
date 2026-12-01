@@ -164,7 +164,7 @@ const inFlightUserSync = new Map<string, Promise<CustomerProfile>>();
 
 function normalizeName(raw?: string | null): string {
   const trimmed = (raw ?? '').trim().slice(0, 100);
-  return trimmed.length >= 2 ? trimmed : 'ONYX GLOW Client';
+  return trimmed.length >= 2 ? trimmed : 'MECHI GRACE Client';
 }
 
 function normalizePhone(raw?: string | null): string {
@@ -287,7 +287,7 @@ export async function firebaseSignIn(params: {
     const profile = await syncFirebaseUserToFirestore(cred.user);
     if (profile.status === 'suspended') {
       await signOut(auth);
-      throw new Error('This account is currently suspended. Please contact ONYX GLOW.');
+      throw new Error('This account is currently suspended. Please contact MECHI GRACE.');
     }
     return profile;
   } catch (error) {
@@ -310,7 +310,7 @@ export async function firebaseSignInWithGoogle(): Promise<CustomerProfile> {
     const profile = await syncFirebaseUserToFirestore(cred.user);
     if (profile.status === 'suspended') {
       await signOut(auth);
-      throw new Error('This account is currently suspended. Please contact ONYX GLOW.');
+      throw new Error('This account is currently suspended. Please contact MECHI GRACE.');
     }
     return profile;
   } catch (error) {

@@ -60,7 +60,7 @@ export function WomenCollectionSection({
               WOMEN&apos;S COLLECTION
             </h2>
             <p className="text-sm text-[#080808]/75 leading-relaxed">
-              Curated category architecture prepared for ONYX GLOW&apos;s inaugural Nepali textile
+              Curated category architecture prepared for MECHI GRACE&apos;s inaugural Nepali textile
               releases. Items below are clearly labelled sample placeholders until official garment
               photography and pricing are published.
             </p>
@@ -135,7 +135,7 @@ export function WomenCollectionSection({
                           {item.category}
                         </span>
                         <span className="mt-4 font-serif-editorial text-2xl text-[#F5F0E8]">
-                          ONYX GLOW
+                          MECHI GRACE
                         </span>
                         <div className="my-5 w-10 h-px bg-[#B69A5A]/50" />
                         <span className="text-[11px] tracking-[0.2em] uppercase text-[#D8C9A5]/75">
@@ -218,7 +218,7 @@ export function WomenCollectionSection({
                     {activeProduct.category}
                   </span>
                   <span className="mt-4 font-serif-editorial text-3xl text-[#F5F0E8]">
-                    ONYX GLOW
+                    MECHI GRACE
                   </span>
                   <div className="my-5 w-12 h-px bg-[#B69A5A]/50" />
                   <span className="text-xs tracking-[0.2em] uppercase text-[#D8C9A5]/80">

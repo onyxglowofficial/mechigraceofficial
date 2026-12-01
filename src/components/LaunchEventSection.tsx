@@ -203,7 +203,7 @@ export function LaunchEventSection({
             <p className="text-xs text-[#77736D]">
               {currentUser
                 ? 'Account active — ready to reserve.'
-                : 'Sign in or create an ONYX GLOW account to reserve your invitation.'}{' '}
+                : 'Sign in or create a MECHI GRACE account to reserve your invitation.'}{' '}
               Inquiries:{' '}
               <a
                 href="mailto:onyxglowofficial@gmail.com"
@@ -274,7 +274,7 @@ export function LaunchEventSection({
                 </div>
 
                 <p className="text-xs text-[#D8C9A5]/80 leading-relaxed">
-                  Your launch event booking is saved to your ONYX GLOW account and can be reviewed
+                  Your launch event booking is saved to your MECHI GRACE account and can be reviewed
                   anytime in My Account.
                 </p>
 
@@ -284,7 +284,7 @@ export function LaunchEventSection({
                     onClick={() => onSetModalOpen(false)}
                     className="px-6 py-3 bg-[#B69A5A] text-[#080808] text-xs tracking-[0.22em] uppercase font-medium cursor-pointer"
                   >
-                    Return to ONYX GLOW
+                    Return to MECHI GRACE
                   </button>
                   <button
                     type="button"
@@ -421,7 +421,7 @@ export function LaunchEventSection({
                       onChange={(e) => setAttendanceConfirmed(e.target.checked)}
                       className="mt-0.5 accent-[#B69A5A]"
                     />
-                    <span>I confirm my intended attendance for the ONYX GLOW Launch Event.</span>
+                    <span>I confirm my intended attendance for the MECHI GRACE Launch Event.</span>
                   </label>
 
                   <label className="flex items-start gap-3 cursor-pointer text-xs text-[#D8C9A5]/85">

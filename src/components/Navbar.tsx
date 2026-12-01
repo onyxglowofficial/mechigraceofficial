@@ -100,7 +100,7 @@ export function Navbar({
           <button
             type="button"
             onClick={() => handleLinkClick('/', 'hero')}
-            aria-label="ONYX GLOW Home"
+            aria-label="MECHI GRACE Home"
             className="flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-1 focus-visible:outline-[#B69A5A]"
           >
             <BrandMark logoUrl={logoUrl} />

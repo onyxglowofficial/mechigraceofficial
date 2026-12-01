@@ -226,7 +226,7 @@ const DEFAULT_PRODUCTS: StoredProduct[] = [
     name: 'Sample Placeholder — Signature Himalayan Evening Gown',
     category: 'Signature Collection',
     description:
-      'Sample flagship couture silhouette representing ONYX GLOW\'s inaugural Nepal heritage vision. Official garment imagery and release details forthcoming.',
+      'Sample flagship couture silhouette representing MECHI GRACE\'s inaugural Nepal heritage vision. Official garment imagery and release details forthcoming.',
     sizes: ['S', 'M', 'L'],
     colors: ['Deep Black', 'Antique Gold'],
     priceLabel: 'Price Pending Official Release',
@@ -245,9 +245,9 @@ function createDefaultState(): DatabaseState {
     bookings: [],
     orders: [],
     eventConfig: {
-      title: 'ONYX GLOW — Inaugural Heritage Presentation',
+      title: 'MECHI GRACE — Inaugural Heritage Presentation',
       description:
-        "An expression of Nepali heritage, a new vision of women's fashion and the beginning of something special. Join us as ONYX GLOW introduces its identity to the world.",
+        "An expression of Nepali heritage, a new vision of women's fashion and the beginning of something special. Join us as MECHI GRACE introduces its identity to the world.",
       date: '',
       time: '',
       venue: '',
@@ -262,13 +262,13 @@ function createDefaultState(): DatabaseState {
       heroStatement: "Where traditional Nepali texture meets contemporary women's fashion.",
       brandIntroHeading: 'MORE THAN FASHION. A CULTURAL IDENTITY.',
       brandIntroText:
-        "Born from the beauty of Nepal, ONYX GLOW brings traditional craftsmanship and contemporary women's fashion together. Our identity is deeply connected to Nepali culture, textile heritage and the unique artistry of Dhaka fabric.",
+        "Born from the beauty of Nepal, MECHI GRACE brings traditional craftsmanship and contemporary women's fashion together. Our identity is deeply connected to Nepali culture, textile heritage and the unique artistry of Dhaka fabric.",
       comingSoonText: 'Rooted in heritage. Created for the future.',
       instagramUrl: '',
       facebookUrl: '',
       assets: {
-        logoUrl: '/assets/aistudio/WhatsApp_Image_2026-11-24_at_10.31.25_PM_22f58e84.jpeg',
-        heroCoverUrl: '/assets/aistudio/ChatGPT_Image_Nov_24__2026__10_22_54_PM_067f61a5.png',
+        logoUrl: '/assets/aistudio/Mechi_Grace__Himalayan_Elegance_287a331b.png',
+        heroCoverUrl: '/assets/aistudio/Mechi_Grace__Himalayan_Elegance_287a331b.png',
         brandIntroUrl: '/src/assets/images/brand_intro_editorial_1795538164962.jpg',
         regionHimalayanUrl: '/src/assets/images/region_himalayan_1795538165119.jpg',
         regionHillyUrl: '/src/assets/images/region_hilly_1795538165933.jpg',
@@ -308,26 +308,51 @@ export function loadDatabase(): DatabaseState {
       ...(parsed.siteContent?.assets ?? {}),
     };
     let migrated = false;
-    if (!loadedAssets.logoUrl) {
+    if (
+      !loadedAssets.logoUrl ||
+      loadedAssets.logoUrl === '/assets/aistudio/WhatsApp_Image_2026-11-24_at_10.31.25_PM_22f58e84.jpeg'
+    ) {
       loadedAssets.logoUrl = defaults.siteContent.assets.logoUrl;
       migrated = true;
     }
-    if (loadedAssets.heroCoverUrl === '/src/assets/images/hero_onyx_campaign_1795538164225.jpg') {
+    if (
+      loadedAssets.heroCoverUrl === '/src/assets/images/hero_onyx_campaign_1795538164225.jpg' ||
+      loadedAssets.heroCoverUrl === '/assets/aistudio/ChatGPT_Image_Nov_24__2026__10_22_54_PM_067f61a5.png'
+    ) {
       loadedAssets.heroCoverUrl = defaults.siteContent.assets.heroCoverUrl;
       migrated = true;
     }
+    const nextEvent = { ...defaults.eventConfig, ...(parsed.eventConfig ?? {}) };
+    if (nextEvent.title.includes('ONYX GLOW') || nextEvent.description.includes('ONYX GLOW')) {
+      nextEvent.title = nextEvent.title.replaceAll('ONYX GLOW', 'MECHI GRACE');
+      nextEvent.description = nextEvent.description.replaceAll('ONYX GLOW', 'MECHI GRACE');
+      migrated = true;
+    }
+    const nextContent = {
+      ...defaults.siteContent,
+      ...(parsed.siteContent ?? {}),
+      assets: loadedAssets,
+    };
+    if (nextContent.brandIntroText.includes('ONYX GLOW')) {
+      nextContent.brandIntroText = nextContent.brandIntroText.replaceAll('ONYX GLOW', 'MECHI GRACE');
+      migrated = true;
+    }
+    const nextProducts = (Array.isArray(parsed.products) ? parsed.products : defaults.products).map((p) => {
+      if (p.description.includes('ONYX GLOW')) {
+        migrated = true;
+        return { ...p, description: p.description.replaceAll('ONYX GLOW', 'MECHI GRACE') };
+      }
+      return p;
+    });
+
     const nextState: DatabaseState = {
       users: Array.isArray(parsed.users) ? parsed.users : defaults.users,
       adminAccount: parsed.adminAccount ?? defaults.adminAccount,
       bookings: Array.isArray(parsed.bookings) ? parsed.bookings : defaults.bookings,
       orders: Array.isArray(parsed.orders) ? parsed.orders : defaults.orders,
-      eventConfig: { ...defaults.eventConfig, ...(parsed.eventConfig ?? {}) },
-      siteContent: {
-        ...defaults.siteContent,
-        ...(parsed.siteContent ?? {}),
-        assets: loadedAssets,
-      },
-      products: Array.isArray(parsed.products) ? parsed.products : defaults.products,
+      eventConfig: nextEvent,
+      siteContent: nextContent,
+      products: nextProducts,
       emailLogs: Array.isArray(parsed.emailLogs) ? parsed.emailLogs : defaults.emailLogs,
     };
     if (migrated) {

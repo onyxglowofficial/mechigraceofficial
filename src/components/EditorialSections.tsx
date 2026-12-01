@@ -28,7 +28,7 @@ export function BrandIntroductionSection({ siteContent }: BrandStoryProps) {
           <div className="space-y-5 text-sm sm:text-base leading-relaxed text-[#080808]/80 max-w-xl">
             <p>{siteContent.brandIntroText}</p>
             <p>
-              ONYX GLOW is more than a fashion brand. It represents our relationship with Nepal, its
+              MECHI GRACE is more than a fashion brand. It represents our relationship with Nepal, its
               people, its culture and the fabrics created through generations of craftsmanship.
             </p>
             <p>
@@ -52,7 +52,7 @@ export function BrandIntroductionSection({ siteContent }: BrandStoryProps) {
           <div className="h-full min-h-[460px] lg:min-h-[620px] overflow-hidden bg-[#080808]">
             <EditorialImage
               src={siteContent.assets.brandIntroUrl}
-              alt="ONYX GLOW Contemporary Women's Silhouette with Traditional Dhaka Trim"
+              alt="MECHI GRACE Contemporary Women's Silhouette with Traditional Dhaka Trim"
               fallbackTitle="Brand Story Portrait"
               className="w-full h-full object-cover object-top"
             />
@@ -100,7 +100,7 @@ export function NepalHeritageSection({ siteContent }: BrandStoryProps) {
           </h2>
           <p className="text-sm sm:text-base text-[#D8C9A5]/80 leading-relaxed">
             From snow-crowned summits to terraced hills and golden southern plains, every region
-            shapes the visual language and textile soul of ONYX GLOW.
+            shapes the visual language and textile soul of MECHI GRACE.
           </p>
         </div>
 
@@ -157,7 +157,7 @@ export function DhakaTextileSection({ siteContent }: BrandStoryProps) {
               handloom craftsmanship.
             </p>
             <p>
-              ONYX GLOW celebrates this living heritage by translating traditional Nepali textile
+              MECHI GRACE celebrates this living heritage by translating traditional Nepali textile
               inspiration into disciplined, contemporary women&apos;s silhouettes.
             </p>
           </div>
@@ -282,7 +282,7 @@ export function PartnershipSection() {
             Leadership &amp; Stewardship
           </p>
           <h2 className="font-serif-editorial text-4xl sm:text-5xl font-normal text-[#FFFFFF] text-balance">
-            THE PEOPLE BEHIND ONYX GLOW
+            THE PEOPLE BEHIND MECHI GRACE
           </h2>
           <p className="text-sm text-[#D8C9A5]/75 leading-relaxed">
             Guided by shared commitment to Nepali creative stewardship and international luxury
@@ -320,7 +320,7 @@ export function ComingSoonSection({ siteContent }: BrandStoryProps) {
         <EditorialImage
           src={siteContent.assets.dhakaMainUrl}
           alt="Nepali Dhaka texture backdrop"
-          fallbackTitle="ONYX GLOW"
+          fallbackTitle="MECHI GRACE"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-[#080808]/75" aria-hidden="true" />
@@ -328,7 +328,7 @@ export function ComingSoonSection({ siteContent }: BrandStoryProps) {
 
       <div className="relative z-10 max-w-[960px] mx-auto px-6 text-center space-y-6">
         <p className="text-[11px] tracking-[0.35em] uppercase text-[#B69A5A]">
-          ONYX GLOW · COMING SOON
+          MECHI GRACE · COMING SOON
         </p>
         <h2 className="font-serif-editorial text-4xl sm:text-5xl md:text-6xl font-normal text-[#FFFFFF] text-balance">
           A NEW EXPRESSION OF NEPALI FASHION.
@@ -353,7 +353,7 @@ export function ContactSection({ siteContent }: BrandStoryProps) {
             House Inquiries
           </p>
           <h2 className="font-serif-editorial text-4xl sm:text-5xl font-normal text-[#080808] text-balance">
-            CONNECT WITH ONYX GLOW
+            CONNECT WITH MECHI GRACE
           </h2>
           <p className="text-sm text-[#080808]/75 leading-relaxed">
             For press inquiries, private appointments, launch collaborations, and house correspondence

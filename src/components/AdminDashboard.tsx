@@ -82,9 +82,9 @@ interface AdminDashboardProps {
 const AUTHORIZED_ADMIN_EMAIL = 'onyxglow@gmail.com';
 
 const STATIC_DEFAULT_EVENT: EventConfig = {
-  title: 'ONYX GLOW — Inaugural Heritage Presentation',
+  title: 'MECHI GRACE — Inaugural Heritage Presentation',
   description:
-    "An expression of Nepali heritage, a new vision of women's fashion and the beginning of something special. Join us as ONYX GLOW introduces its identity to the world.",
+    "An expression of Nepali heritage, a new vision of women's fashion and the beginning of something special. Join us as MECHI GRACE introduces its identity to the world.",
   date: '',
   time: '',
   venue: '',
@@ -100,13 +100,13 @@ const STATIC_DEFAULT_CONTENT: SiteContent = {
   heroStatement: "Where traditional Nepali texture meets contemporary women's fashion.",
   brandIntroHeading: 'MORE THAN FASHION. A CULTURAL IDENTITY.',
   brandIntroText:
-    "Born from the beauty of Nepal, ONYX GLOW brings traditional craftsmanship and contemporary women's fashion together. Our identity is deeply connected to Nepali culture, textile heritage and the unique artistry of Dhaka fabric.",
+    "Born from the beauty of Nepal, MECHI GRACE brings traditional craftsmanship and contemporary women's fashion together. Our identity is deeply connected to Nepali culture, textile heritage and the unique artistry of Dhaka fabric.",
   comingSoonText: 'Rooted in heritage. Created for the future.',
   instagramUrl: '',
   facebookUrl: '',
   assets: {
-    logoUrl: '/assets/aistudio/WhatsApp_Image_2026-11-24_at_10.31.25_PM_22f58e84.jpeg',
-    heroCoverUrl: '/assets/aistudio/ChatGPT_Image_Nov_24__2026__10_22_54_PM_067f61a5.png',
+    logoUrl: '/assets/aistudio/Mechi_Grace__Himalayan_Elegance_287a331b.png',
+    heroCoverUrl: '/assets/aistudio/Mechi_Grace__Himalayan_Elegance_287a331b.png',
     brandIntroUrl: '/src/assets/images/brand_intro_editorial_1795538164962.jpg',
     regionHimalayanUrl: '/src/assets/images/region_himalayan_1795538165119.jpg',
     regionHillyUrl: '/src/assets/images/region_hilly_1795538165933.jpg',
@@ -779,7 +779,7 @@ export function AdminDashboard({ onBackToSite, onStorefrontUpdated }: AdminDashb
   const handleExportBookingsCsv = async () => {
     if (staticFirebaseMode) {
       downloadClientCsv(
-        'onyx-glow-launch-bookings.csv',
+        'mechi-grace-launch-bookings.csv',
         ['Reference', 'Full Name', 'Email', 'Phone', 'Guests', 'Status', 'Message', 'Created At'],
         bookings.map((b) => [
           b.referenceNumber,
@@ -804,7 +804,7 @@ export function AdminDashboard({ onBackToSite, onStorefrontUpdated }: AdminDashb
   const handleExportOrdersCsv = async () => {
     if (staticFirebaseMode) {
       downloadClientCsv(
-        'onyx-glow-orders.csv',
+        'mechi-grace-orders.csv',
         ['Order Reference', 'Customer', 'Email', 'Phone', 'Address', 'Items', 'Status', 'Created At'],
         orders.map((o) => [
           o.orderReference,
@@ -893,12 +893,12 @@ export function AdminDashboard({ onBackToSite, onStorefrontUpdated }: AdminDashb
               Restricted Admin Only
             </p>
             <h1 className="font-serif-editorial text-3xl text-[#FFFFFF]">
-              {isClaimMode ? 'INITIALIZE ADMIN ACCESS' : 'ONYX GLOW ADMIN LOGIN'}
+              {isClaimMode ? 'INITIALIZE ADMIN ACCESS' : 'MECHI GRACE ADMIN LOGIN'}
             </h1>
             <p className="text-xs text-[#D8C9A5]/75 leading-relaxed">
               {isClaimMode
                 ? `First-run setup: sign in as ${authorizedAdminEmail} with your chosen administrator password (minimum 10 characters) to lock admin access.`
-                : `Access is restricted strictly to authorized ONYX GLOW administrator (${authorizedAdminEmail}).`}
+                : `Access is restricted strictly to authorized MECHI GRACE administrator (${authorizedAdminEmail}).`}
             </p>
           </div>
 
@@ -982,7 +982,7 @@ export function AdminDashboard({ onBackToSite, onStorefrontUpdated }: AdminDashb
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#B69A5A]/25">
           <div>
             <p className="text-[11px] tracking-[0.28em] uppercase text-[#B69A5A]">
-              ONYX GLOW · House Administration
+              MECHI GRACE · House Administration
             </p>
             <h1 className="font-serif-editorial text-3xl sm:text-4xl text-[#FFFFFF] mt-1">
               Executive Operations Console

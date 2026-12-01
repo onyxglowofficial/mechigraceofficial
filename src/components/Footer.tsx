@@ -169,7 +169,7 @@ export function Footer({
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] tracking-[0.22em] uppercase text-[#77736D]">
-          <p>© 2026 ONYX GLOW. ALL RIGHTS RESERVED.</p>
+          <p>© 2026 MECHI GRACE. ALL RIGHTS RESERVED.</p>
           <p>PROUDLY MADE IN NEPAL</p>
         </div>
       </div>

@@ -115,7 +115,7 @@ export function buildBookingConfirmationHtml(booking: StoredBooking, eventTitle:
   return `
     <div style="background:#080808;color:#F5F0E8;padding:40px 24px;font-family:Georgia,serif;">
       <div style="max-width:560px;margin:0 auto;border:1px solid #B69A5A;padding:32px;">
-        <p style="letter-spacing:0.25em;font-size:11px;color:#B69A5A;text-transform:uppercase;margin:0 0 12px;">ONYX GLOW · NEPAL</p>
+        <p style="letter-spacing:0.25em;font-size:11px;color:#B69A5A;text-transform:uppercase;margin:0 0 12px;">MECHI GRACE · NEPAL</p>
         <h1 style="font-size:26px;font-weight:400;margin:0 0 18px;color:#FFFFFF;">Launch Event Registration Received</h1>
         <p style="font-size:14px;line-height:1.7;color:#D8C9A5;">Dear ${escapeHtml(booking.fullName)},</p>
         <p style="font-size:14px;line-height:1.7;color:#F5F0E8;">Thank you for registering for <strong>${escapeHtml(eventTitle)}</strong>.</p>
@@ -124,7 +124,7 @@ export function buildBookingConfirmationHtml(booking: StoredBooking, eventTitle:
           <p style="margin:4px 0;font-size:13px;">Guests: <strong>${booking.guests}</strong></p>
           <p style="margin:4px 0;font-size:13px;">Status: <strong>${escapeHtml(booking.status)}</strong></p>
         </div>
-        <p style="font-size:12px;color:#77736D;">ONYX GLOW · Kakarbhitta, Jhapa, Nepal · onyxglowofficial@gmail.com</p>
+        <p style="font-size:12px;color:#77736D;">MECHI GRACE · Kakarbhitta, Jhapa, Nepal · onyxglowofficial@gmail.com</p>
       </div>
     </div>
   `;
@@ -133,7 +133,7 @@ export function buildBookingConfirmationHtml(booking: StoredBooking, eventTitle:
 export function buildAdminBookingNotificationHtml(booking: StoredBooking): string {
   return `
     <div style="font-family:Arial,sans-serif;padding:24px;color:#080808;">
-      <h2>New ONYX GLOW Launch Event Booking</h2>
+      <h2>New MECHI GRACE Launch Event Booking</h2>
       <p><strong>Reference:</strong> ${escapeHtml(booking.referenceNumber)}</p>
       <p><strong>Guest Name:</strong> ${escapeHtml(booking.fullName)}</p>
       <p><strong>Email:</strong> ${escapeHtml(booking.email)}</p>

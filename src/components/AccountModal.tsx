@@ -165,7 +165,7 @@ export function AccountModal({
       });
       setRegPassword('');
       setRegConfirm('');
-      setNotice('Account created and saved to ONYX GLOW. Please check your inbox to verify your email.');
+      setNotice('Account created and saved to MECHI GRACE. Please check your inbox to verify your email.');
       onAuthSuccess(profile);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to create account.');
@@ -298,7 +298,7 @@ export function AccountModal({
                   Client Portal
                 </p>
                 <h2 id="account-modal-title" className="font-serif-editorial text-3xl text-[#FFFFFF]">
-                  SIGN IN TO ONYX GLOW
+                  SIGN IN TO MECHI GRACE
                 </h2>
               </div>
 
@@ -390,7 +390,7 @@ export function AccountModal({
             </button>
 
             <div className="pt-3 border-t border-[#F5F0E8]/10 text-center space-y-2">
-              <p className="text-xs text-[#77736D]">New to ONYX GLOW?</p>
+              <p className="text-xs text-[#77736D]">New to MECHI GRACE?</p>
               <button
                 type="button"
                 onClick={() => {

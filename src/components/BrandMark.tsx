@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface BrandMarkProps {
   logoUrl?: string;
@@ -9,15 +9,19 @@ interface BrandMarkProps {
 export function BrandMark({ logoUrl, variant = 'dark', className = '' }: BrandMarkProps) {
   const [imgError, setImgError] = useState(false);
 
+  useEffect(() => {
+    setImgError(false);
+  }, [logoUrl]);
+
   if (logoUrl && !imgError) {
     return (
       <img
         src={logoUrl}
-        alt="ONYX GLOW"
+        alt="MECHI GRACE"
         referrerPolicy="no-referrer"
         onError={() => setImgError(true)}
-        className={`h-10 md:h-12 w-auto object-contain select-none ${
-          variant === 'dark' ? 'invert mix-blend-screen' : 'mix-blend-multiply'
+        className={`h-11 md:h-12 w-auto object-contain select-none rounded-sm border ${
+          variant === 'dark' ? 'border-[#B69A5A]/30' : 'border-[#080808]/20'
         } ${className}`}
       />
     );
@@ -27,7 +31,7 @@ export function BrandMark({ logoUrl, variant = 'dark', className = '' }: BrandMa
     <span
       className={`font-serif-editorial text-xl md:text-2xl tracking-[0.34em] uppercase font-medium text-[#F5F0E8] whitespace-nowrap shrink-0 select-none ${className}`}
     >
-      ONYX GLOW
+      MECHI GRACE
     </span>
   );
 }

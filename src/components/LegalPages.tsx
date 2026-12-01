@@ -14,7 +14,7 @@ export function LegalPage({ page, onBack }: LegalPageProps) {
       sections: [
         {
           heading: '1. Information We Collect',
-          body: 'ONYX GLOW collects personal details you voluntarily provide when creating a customer account or registering for our launch event, including your full name, email address, phone or WhatsApp number, guest count, and optional correspondence.',
+          body: 'MECHI GRACE collects personal details you voluntarily provide when creating a customer account or registering for our launch event, including your full name, email address, phone or WhatsApp number, guest count, and optional correspondence.',
         },
         {
           heading: '2. How Your Information Is Used',
@@ -22,11 +22,11 @@ export function LegalPage({ page, onBack }: LegalPageProps) {
         },
         {
           heading: '3. Data Protection & Storage',
-          body: 'Account passwords are protected using salted cryptographic hashing and are never stored in plain text. Access to booking records and customer directories is restricted to authorized ONYX GLOW administrators.',
+          body: 'Account passwords are protected using salted cryptographic hashing and are never stored in plain text. Access to booking records and customer directories is restricted to authorized MECHI GRACE administrators.',
         },
         {
           heading: '4. Contact for Privacy Requests',
-          body: 'To request access, correction, or deletion of your personal data, contact ONYX GLOW at onyxglowofficial@gmail.com or +977-9742930399 (Kakarbhitta, Jhapa, Nepal).',
+          body: 'To request access, correction, or deletion of your personal data, contact MECHI GRACE at onyxglowofficial@gmail.com or +977-9742930399 (Kakarbhitta, Jhapa, Nepal).',
         },
       ],
     },
@@ -36,7 +36,7 @@ export function LegalPage({ page, onBack }: LegalPageProps) {
       sections: [
         {
           heading: '1. Brand & Intellectual Property',
-          body: 'All ONYX GLOW trademarks, editorial photography, brand storytelling, garment silhouettes, and website design elements remain the exclusive intellectual property of ONYX GLOW (Nepal).',
+          body: 'All MECHI GRACE trademarks, editorial photography, brand storytelling, garment silhouettes, and website design elements remain the exclusive intellectual property of MECHI GRACE (Nepal).',
         },
         {
           heading: '2. Preview Catalogue & Pricing Notice',
@@ -44,7 +44,7 @@ export function LegalPage({ page, onBack }: LegalPageProps) {
         },
         {
           heading: '3. Customer Accounts',
-          body: 'Customers are responsible for maintaining the confidentiality of their account credentials. ONYX GLOW reserves the right to suspend accounts that violate house policies or submit fraudulent registrations.',
+          body: 'Customers are responsible for maintaining the confidentiality of their account credentials. MECHI GRACE reserves the right to suspend accounts that violate house policies or submit fraudulent registrations.',
         },
         {
           heading: '4. Governing Jurisdiction',
@@ -58,15 +58,15 @@ export function LegalPage({ page, onBack }: LegalPageProps) {
       sections: [
         {
           heading: '1. Open Guest Registration',
-          body: 'Guests may register for the ONYX GLOW Launch Event without creating a customer account. Each registration generates a unique booking reference number.',
+          body: 'Guests may register for the MECHI GRACE Launch Event without creating a customer account. Each registration generates a unique booking reference number.',
         },
         {
           heading: '2. Confirmation & Capacity',
-          body: 'Submitted registrations initially enter Pending status and may be confirmed or updated by ONYX GLOW administration subject to venue capacity and finalized event schedule.',
+          body: 'Submitted registrations initially enter Pending status and may be confirmed or updated by MECHI GRACE administration subject to venue capacity and finalized event schedule.',
         },
         {
           heading: '3. Cancellations & Amendments',
-          body: 'If you need to amend guest numbers or cancel your attendance, please contact ONYX GLOW directly at onyxglowofficial@gmail.com or +977-9742930399 with your booking reference number.',
+          body: 'If you need to amend guest numbers or cancel your attendance, please contact MECHI GRACE directly at onyxglowofficial@gmail.com or +977-9742930399 with your booking reference number.',
         },
       ],
     },
@@ -81,7 +81,7 @@ export function LegalPage({ page, onBack }: LegalPageProps) {
           className="inline-flex items-center gap-2 text-[11px] tracking-[0.22em] uppercase text-[#77736D] hover:text-[#080808] cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Return to ONYX GLOW</span>
+          <span>Return to MECHI GRACE</span>
         </button>
 
         <div className="space-y-4 border-b border-[#080808]/15 pb-8">

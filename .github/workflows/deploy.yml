@@ -1,4 +1,4 @@
-name: Deploy ONYX GLOW to GitHub Pages
+name: Deploy MECHI GRACE to GitHub Pages
 
 on:
   push:

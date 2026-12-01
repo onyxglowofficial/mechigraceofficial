@@ -55,7 +55,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
       return (
         <div className="min-h-screen bg-[#080808] text-[#F5F0E8] flex items-center justify-center p-6 text-center">
           <div className="max-w-md border border-[#B69A5A]/40 p-8 space-y-4">
-            <p className="text-[11px] tracking-[0.28em] uppercase text-[#B69A5A]">ONYX GLOW</p>
+            <p className="text-[11px] tracking-[0.28em] uppercase text-[#B69A5A]">MECHI GRACE</p>
             <h1 className="font-serif-editorial text-3xl text-[#FFFFFF]">
               Unable to Display View
             </h1>
@@ -75,6 +75,17 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
   }
 }
 
+const MECHI_GRACE_BANNER_IMAGE = '/assets/aistudio/Mechi_Grace__Himalayan_Elegance_287a331b.png';
+const LEGACY_LOGO_URL = '/assets/aistudio/WhatsApp_Image_2026-11-24_at_10.31.25_PM_22f58e84.jpeg';
+const LEGACY_HERO_URLS = new Set([
+  '/assets/aistudio/ChatGPT_Image_Nov_24__2026__10_22_54_PM_067f61a5.png',
+  '/src/assets/images/hero_onyx_campaign_1795538164225.jpg',
+]);
+
+function migrateBrandText(value: string): string {
+  return value.replaceAll('ONYX GLOW', 'MECHI GRACE');
+}
+
 function resolveAssetUrl(url: string): string {
   if (!url) return '';
   if (url.startsWith('/assets/') || url.startsWith('/src/assets/')) {
@@ -86,11 +97,26 @@ function resolveAssetUrl(url: string): string {
 }
 
 function normalizeContentAssets(content: SiteContent): SiteContent {
+  const nextLogo =
+    !content.assets.logoUrl || content.assets.logoUrl === LEGACY_LOGO_URL
+      ? MECHI_GRACE_BANNER_IMAGE
+      : content.assets.logoUrl;
+  const nextHero =
+    !content.assets.heroCoverUrl || LEGACY_HERO_URLS.has(content.assets.heroCoverUrl)
+      ? MECHI_GRACE_BANNER_IMAGE
+      : content.assets.heroCoverUrl;
+
   return {
     ...content,
+    announcementBanner: migrateBrandText(content.announcementBanner),
+    heroSubtitle: migrateBrandText(content.heroSubtitle),
+    heroStatement: migrateBrandText(content.heroStatement),
+    brandIntroHeading: migrateBrandText(content.brandIntroHeading),
+    brandIntroText: migrateBrandText(content.brandIntroText),
+    comingSoonText: migrateBrandText(content.comingSoonText),
     assets: {
-      logoUrl: resolveAssetUrl(content.assets.logoUrl),
-      heroCoverUrl: resolveAssetUrl(content.assets.heroCoverUrl),
+      logoUrl: resolveAssetUrl(nextLogo),
+      heroCoverUrl: resolveAssetUrl(nextHero),
       brandIntroUrl: resolveAssetUrl(content.assets.brandIntroUrl),
       regionHimalayanUrl: resolveAssetUrl(content.assets.regionHimalayanUrl),
       regionHillyUrl: resolveAssetUrl(content.assets.regionHillyUrl),
@@ -126,13 +152,13 @@ const FALLBACK_CONTENT: SiteContent = normalizeContentAssets({
   heroStatement: "Where traditional Nepali texture meets contemporary women's fashion.",
   brandIntroHeading: 'MORE THAN FASHION. A CULTURAL IDENTITY.',
   brandIntroText:
-    "Born from the beauty of Nepal, ONYX GLOW brings traditional craftsmanship and contemporary women's fashion together. Our identity is deeply connected to Nepali culture, textile heritage and the unique artistry of Dhaka fabric.",
+    "Born from the beauty of Nepal, MECHI GRACE brings traditional craftsmanship and contemporary women's fashion together. Our identity is deeply connected to Nepali culture, textile heritage and the unique artistry of Dhaka fabric.",
   comingSoonText: 'Rooted in heritage. Created for the future.',
   instagramUrl: '',
   facebookUrl: '',
   assets: {
-    logoUrl: '/assets/aistudio/WhatsApp_Image_2026-11-24_at_10.31.25_PM_22f58e84.jpeg',
-    heroCoverUrl: '/assets/aistudio/ChatGPT_Image_Nov_24__2026__10_22_54_PM_067f61a5.png',
+    logoUrl: MECHI_GRACE_BANNER_IMAGE,
+    heroCoverUrl: MECHI_GRACE_BANNER_IMAGE,
     brandIntroUrl: '/src/assets/images/brand_intro_editorial_1795538164962.jpg',
     regionHimalayanUrl: '/src/assets/images/region_himalayan_1795538165119.jpg',
     regionHillyUrl: '/src/assets/images/region_hilly_1795538165933.jpg',
@@ -144,9 +170,9 @@ const FALLBACK_CONTENT: SiteContent = normalizeContentAssets({
 });
 
 const FALLBACK_EVENT: EventConfig = {
-  title: 'ONYX GLOW — Inaugural Heritage Presentation',
+  title: 'MECHI GRACE — Inaugural Heritage Presentation',
   description:
-    "An expression of Nepali heritage, a new vision of women's fashion and the beginning of something special. Join us as ONYX GLOW introduces its identity to the world.",
+    "An expression of Nepali heritage, a new vision of women's fashion and the beginning of something special. Join us as MECHI GRACE introduces its identity to the world.",
   date: '',
   time: '',
   venue: '',
@@ -218,7 +244,7 @@ const FALLBACK_PRODUCTS: ProductItem[] = [
     name: 'Sample Placeholder — Signature Himalayan Evening Gown',
     category: 'Signature Collection',
     description:
-      "Sample flagship couture silhouette representing ONYX GLOW's inaugural Nepal heritage vision. Official garment imagery and release details forthcoming.",
+      "Sample flagship couture silhouette representing MECHI GRACE's inaugural Nepal heritage vision. Official garment imagery and release details forthcoming.",
     sizes: ['S', 'M', 'L'],
     colors: ['Deep Black', 'Antique Gold'],
     priceLabel: 'Price Pending Official Release',
@@ -269,10 +295,13 @@ export default function App() {
         setSiteContent(normalizeContentAssets(serverData.siteContent));
       }
 
-      if (firestoreData.eventConfig) {
-        setEventConfig(firestoreData.eventConfig);
-      } else if (serverData?.eventConfig) {
-        setEventConfig(serverData.eventConfig);
+      const rawEvent = firestoreData.eventConfig || serverData?.eventConfig;
+      if (rawEvent) {
+        setEventConfig({
+          ...rawEvent,
+          title: migrateBrandText(rawEvent.title),
+          description: migrateBrandText(rawEvent.description),
+        });
       }
 
       const rawProducts =
@@ -285,6 +314,7 @@ export default function App() {
       setProducts(
         rawProducts.map((item) => ({
           ...item,
+          description: migrateBrandText(item.description),
           imageUrl: resolveAssetUrl(item.imageUrl),
         })),
       );
@@ -321,7 +351,7 @@ export default function App() {
         setCurrentUser({
           id: fbUser.uid,
           uid: fbUser.uid,
-          fullName: fbUser.displayName || 'ONYX GLOW Client',
+          fullName: fbUser.displayName || 'MECHI GRACE Client',
           email: fbUser.email || '',
           phone: fbUser.phoneNumber || '',
           emailVerified: fbUser.emailVerified,
